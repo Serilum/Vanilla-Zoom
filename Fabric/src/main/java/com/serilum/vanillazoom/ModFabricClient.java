@@ -1,6 +1,6 @@
 package com.serilum.vanillazoom;
 
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.vanillazoom.events.ZoomEvent;
 import com.serilum.vanillazoom.util.Reference;
 import net.fabricmc.api.ClientModInitializer;

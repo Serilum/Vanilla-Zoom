@@ -1,7 +1,7 @@
 package com.serilum.vanillazoom.events;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.natamus.collective.functions.KeyMappingFunctions;
+import com.serilum.collective.functions.KeyMappingFunctions;
 import com.serilum.vanillazoom.util.Variables;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;

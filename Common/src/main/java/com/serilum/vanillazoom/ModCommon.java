@@ -1,7 +1,7 @@
 package com.serilum.vanillazoom;
 
 
-import com.natamus.collective.services.Services;
+import com.serilum.collective.services.Services;
 import com.serilum.vanillazoom.util.Variables;
 import com.mojang.blaze3d.platform.InputConstants;
 
