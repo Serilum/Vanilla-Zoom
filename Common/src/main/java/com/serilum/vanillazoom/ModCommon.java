@@ -16,6 +16,6 @@ public class ModCommon {
 	}
 
 	public static void loadHotkeys() {
-		Variables.hotkey = Services.REGISTERKEYMAPPING.registerKeyMapping("key.vanillazoom.togglezoom.desc", InputConstants.KEY_LALT,"key.categories.misc");
+		Variables.hotkey = Services.REGISTERKEYMAPPING.registerKeyMapping("collective.vanillazoom.key.togglezoom.desc", InputConstants.KEY_LALT,"key.categories.misc");
 	}
 }
