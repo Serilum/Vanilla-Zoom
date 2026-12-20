@@ -1,9 +1,7 @@
 package com.serilum.vanillazoom.events;
 
-import com.mojang.blaze3d.platform.InputConstants;
-import com.natamus.collective.functions.KeyMappingFunctions;
+import com.serilum.vanillazoom.util.Util;
 import com.serilum.vanillazoom.util.Variables;
-import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -19,7 +17,6 @@ import net.minecraft.world.phys.EntityHitResult;
 
 public class ZoomEvent {
 	private static final Minecraft mc = Minecraft.getInstance();
-	private static final KeyMapping useKeyMapping = mc.options.keyUse;
 
 	public static boolean showZoom = false;
 	private static ItemStack previousStack = null;
@@ -38,14 +35,17 @@ public class ZoomEvent {
 			return;
 		}
 
-		InputConstants.Key key = KeyMappingFunctions.getKey(useKeyMapping);
-
 		boolean forceRelease = false;
 		if (showZoom) {
-			KeyMapping.set(key, true);
-			KeyMapping.click(key);
+			ItemStack offhandStack = player.getItemInHand(InteractionHand.OFF_HAND);
+			if (offhandStack.getItem() instanceof SpyglassItem) {
+				Util.setUseKeyDown(mc, true);
 
-			if (!(player.getItemInHand(InteractionHand.OFF_HAND).getItem() instanceof SpyglassItem)) {
+				if (!player.isUsingItem()) {
+					offhandStack.use(player.level(), player, InteractionHand.OFF_HAND);
+				}
+			}
+			else {
 				forceRelease = true;
 			}
 		}
@@ -64,7 +64,11 @@ public class ZoomEvent {
 		else {
 			if (showZoom) {
 				showZoom = false;
-				KeyMapping.set(key, false);
+
+				if (player.isUsingItem() && player.getUseItem().getItem() instanceof SpyglassItem) {
+					player.releaseUsingItem();
+				}
+				Util.setUseKeyDown(mc, false);
 
 				if (previousStack != null) {
 					player.setItemInHand(InteractionHand.OFF_HAND, previousStack.copy());
